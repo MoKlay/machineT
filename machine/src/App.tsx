@@ -1,11 +1,14 @@
-import useConfig from "./hook/Config/useConfig";
-import ConfigSetting from "./page/ConfigSetting";
+import { Layout } from "antd";
+import Sider from "./layout/Sider";
 
 function App() {
   return (
-    <>
-      <ConfigSetting />
-    </>
+    <Layout className="h-screen">
+      <Sider />
+      <Layout>
+        <Layout.Content></Layout.Content>
+      </Layout>
+    </Layout>
   );
 }
 

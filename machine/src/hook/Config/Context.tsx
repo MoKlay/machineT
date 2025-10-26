@@ -1,21 +1,5 @@
 import { createContext, Dispatch, SetStateAction } from "react";
 
-export type State = string;
-export type Symbol = string;
-export type Direction = "L" | "R" | "E";
-
-export enum TransitionKey {
-  write,
-  move,
-  nextState
-}
-
-export interface Transition {
-  [TransitionKey.write]: Symbol;
-  [TransitionKey.move]: Direction;
-  [TransitionKey.nextState]: State;
-}
-
 export type Setter<T> = Dispatch<SetStateAction<T>>;
 
 export enum Key {
@@ -28,11 +12,8 @@ export enum Key {
   input = "Вводные данные",
   separator = "#",
 }
-export interface Rule {
-  [key: State]: {
-    [read: Symbol]: Transition;
-  };
-}
+
+type Rule = Record<StateM, Record<SymbolM, Transition>>
 
 export interface TuringMachineConfig {
   [Key.states]: State[];
